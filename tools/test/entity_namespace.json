@@ -1,0 +1,22 @@
+{
+  "names": {
+    "AMPLIFIER-1-1-1": "asic0"
+  },
+  "rules": [
+    {
+      "match": "^AMPLIFIER-\\d+-(\\d+)-",
+      "slot_group": 1,
+      "slot_offset": 0
+    },
+    {
+      "match": "^ATTENUATOR-\\d+-(\\d+)-",
+      "slot_group": 1,
+      "slot_offset": 0
+    },
+    {
+      "match": "^[A-Z]+(\\d+)-",
+      "slot_group": 1,
+      "slot_offset": 1
+    }
+  ]
+}

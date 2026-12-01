@@ -26,9 +26,8 @@ func fetchDbNameFromGlobalJson() string {
 
 func mdbSettings() mdb.Settings {
 	return mdb.Settings{
-		NumAsic:      NumAsic,
-		KeySeparator: GlobalKeySeperator,
-		AsicPrefix:   fetchDbNameFromGlobalJson(),
+		NumAsic:    NumAsic,
+		AsicPrefix: fetchDbNameFromGlobalJson(),
 	}
 }
 
@@ -47,14 +46,12 @@ func GetKeySeperatorFromGlobalJson() string {
 	return GlobalKeySeperator
 }
 
+// GetMDBNameFromEntity resolves the multi-DB namespace for an entity.
+// String entities are matched against optional entity_namespace.json first.
+// No file, no match, non-string entities, or an invalid rule result → "host".
 func GetMDBNameFromEntity(entity interface{}) string {
-	s := mdbSettings()
-	s.KeySeparator = GetKeySeperatorFromGlobalJson()
-	return mdb.NamespaceFromEntity(s, entity)
-}
-
-func GetMDBNameFromOtnOpticalEntity(entity interface{}) string {
-	s := mdbSettings()
-	s.KeySeparator = GetKeySeperatorFromGlobalJson()
-	return mdb.NamespaceFromOtnOpticalEntity(s, entity)
+	if ns, ok := resolveEntityNamespace(entity); ok {
+		return ns
+	}
+	return mdb.HostNamespace
 }
